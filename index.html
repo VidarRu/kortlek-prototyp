@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kortlek: AI på jobbet (demo)</title>
+  <meta name="description" content="Demo av en digital kortlek för samtal om AI på jobbet.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Crect x='1' y='1' width='18' height='26' rx='3' fill='%23FBF8F1' stroke='%232E6A48' stroke-width='2'/%3E%3Crect x='1' y='1' width='18' height='7' rx='2' fill='%232E6A48'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <p class="demobanner"><strong>Demo.</strong> Egna kort sparas bara i din webbläsare. I den färdiga versionen kan korten delas med alla samtalsledare i organisationen.</p>
+
+  <header class="sidhuvud">
+    <button type="button" class="logotyp" data-vy="start">Kortlek: AI på jobbet</button>
+    <nav aria-label="Huvudmeny">
+      <button type="button" class="nav-knapp" data-vy="start">Välj paket</button>
+      <button type="button" class="nav-knapp" data-vy="skapa">Skapa eget kort</button>
+      <button type="button" class="nav-knapp" data-vy="mina">Mina kort</button>
+    </nav>
+  </header>
+
+  <main id="innehall" tabindex="-1">
+
+    <!-- Startvy -->
+    <section id="vy-start" class="vy" aria-labelledby="start-rubrik">
+      <h1 id="start-rubrik">Välj vilka paket ni vill samtala om</h1>
+      <p class="ingress">Börja med baskortleken och lägg till ett rollpaket eller ett tema. Korten blandas när ni startar samtalet.</p>
+      <div id="paketval"></div>
+      <div class="startknappar">
+        <button type="button" class="knapp knapp-primar" id="starta-samtal">Starta samtal</button>
+        <button type="button" class="knapp" id="bladdra">Bläddra</button>
+        <p class="valt-antal" id="valt-antal" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Samtalsläge -->
+    <section id="vy-samtal" class="vy" aria-label="Samtal" hidden>
+      <div class="samtal-topp">
+        <button type="button" class="lank-knapp" data-vy="start">Tillbaka till paketen</button>
+        <p class="raknare" id="raknare" aria-live="polite"></p>
+        <div class="samtal-verktyg">
+          <button type="button" class="knapp knapp-diskret" id="blanda">Blanda om</button>
+          <button type="button" class="knapp knapp-diskret" id="helskarm">Helskärm</button>
+        </div>
+      </div>
+      <div class="scen" id="scen">
+        <div class="kort" id="kort">
+          <div class="kort-inre">
+            <article class="kortsida framsida" id="framsida" aria-label="Kortets framsida"></article>
+            <article class="kortsida baksida" id="baksida" aria-label="Kortets baksida" inert></article>
+          </div>
+        </div>
+      </div>
+      <div class="kontroller">
+        <button type="button" class="knapp pil" id="foregaende" aria-label="Föregående kort"><span aria-hidden="true">←</span><span class="pil-text"> Föregående</span></button>
+        <button type="button" class="knapp knapp-primar" id="vand" aria-keyshortcuts="Space">Vänd kortet</button>
+        <button type="button" class="knapp pil" id="nasta" aria-label="Nästa kort"><span class="pil-text">Nästa </span><span aria-hidden="true">→</span></button>
+      </div>
+      <p class="kortkommandon">Klicka på kortet eller tryck på mellanslag för att vända det. Piltangenterna byter kort.</p>
+    </section>
+
+    <!-- Bläddra -->
+    <section id="vy-bladdra" class="vy" aria-labelledby="bladdra-rubrik" hidden>
+      <div class="samtal-topp">
+        <button type="button" class="lank-knapp" data-vy="start">Tillbaka till paketen</button>
+      </div>
+      <h1 id="bladdra-rubrik">Alla valda kort</h1>
+      <p class="ingress">Klicka på ett kort för att öppna det i samtalsläget.</p>
+      <div id="rutnat"></div>
+    </section>
+
+    <!-- Skapa eget kort -->
+    <section id="vy-skapa" class="vy" aria-labelledby="skapa-rubrik" hidden>
+      <h1 id="skapa-rubrik">Skapa ett eget kort</h1>
+
+      <div id="skapa-steg-text">
+        <p class="ingress">Skriv några rader, så gör AI om texten till ett kort med tips, fråga och handledning. Du kan ändra allt innan du sparar.</p>
+        <form id="ai-formular" class="ai-formular" novalidate>
+          <label for="ai-text" class="etikett">Skriv en fråga, ett tips eller en erfarenhet</label>
+          <textarea id="ai-text" rows="6" maxlength="1000" aria-describedby="ai-varning ai-teckenraknare"></textarea>
+          <div class="under-ruta">
+            <p id="ai-varning" class="varning">Skriv inte personuppgifter. Texten skickas till en AI-tjänst.</p>
+            <p id="ai-teckenraknare" class="teckenraknare">0 av 1 000 tecken</p>
+          </div>
+          <div class="knapprad">
+            <button type="submit" class="knapp knapp-primar" id="gor-om">Gör om till kort</button>
+            <button type="button" class="lank-knapp" id="skriv-sjalv">Skriv kortet själv</button>
+          </div>
+          <div class="laddar" id="laddar" hidden>
+            <span class="laddar-kort" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>AI skriver kortet …</span>
+          </div>
+          <p class="meddelande" id="ai-meddelande" role="status"></p>
+        </form>
+      </div>
+
+      <div id="skapa-steg-formular" hidden>
+        <p class="meddelande" id="formular-meddelande" role="status"></p>
+        <div class="redigera">
+          <form id="kortformular" class="kortformular" novalidate>
+            <h2 id="formular-rubrik">Granska kortet</h2>
+            <label class="etikett" for="f-rubrik">Rubrik</label>
+            <input id="f-rubrik" name="rubrik" type="text" maxlength="60" required>
+
+            <label class="etikett" for="f-typ">Typ</label>
+            <select id="f-typ" name="typ">
+              <option>Tips</option>
+              <option>Dilemma</option>
+              <option>Utmaning</option>
+              <option selected>Reflektion</option>
+            </select>
+
+            <label class="etikett" for="f-tips">Tips <span class="hjalp">(framsidan, 1–2 meningar)</span></label>
+            <textarea id="f-tips" name="tips" rows="3" maxlength="400" required></textarea>
+
+            <label class="etikett" for="f-fraga">Fråga <span class="hjalp">(framsidan, en öppen fråga)</span></label>
+            <textarea id="f-fraga" name="fraga" rows="2" maxlength="300" required></textarea>
+
+            <label class="etikett" for="f-handledning">Handledning <span class="hjalp">(baksidan, till samtalsledaren)</span></label>
+            <textarea id="f-handledning" name="handledning" rows="4" maxlength="600"></textarea>
+
+            <p class="meddelande fel" id="formular-fel" role="alert"></p>
+            <div class="knapprad">
+              <button type="submit" class="knapp knapp-primar" id="spara">Spara i Mina kort</button>
+              <button type="button" class="knapp" id="borja-om">Börja om</button>
+            </div>
+          </form>
+          <div class="forhandsvisning" aria-hidden="true">
+            <p class="forhandsvisning-etikett">Så här ser framsidan ut</p>
+            <div class="minikort" id="forhandskort"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mina kort -->
+    <section id="vy-mina" class="vy" aria-labelledby="mina-rubrik" hidden>
+      <h1 id="mina-rubrik">Mina kort</h1>
+      <p class="meddelande" id="mina-meddelande" role="status"></p>
+      <div id="mina-lista"></div>
+    </section>
+  </main>
+
+  <footer class="sidfot">
+    <p>Demo framtagen av AI-Folkbildaren och DigiGuiden inför offert till Studieförbundet Bilda.</p>
+  </footer>
+</body>
+</html>

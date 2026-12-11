@@ -1,0 +1,651 @@
+{
+  "paket": [
+    {
+      "id": "bas",
+      "namn": "Baskortlek",
+      "grupp": "bas"
+    },
+    {
+      "id": "administratorer",
+      "namn": "Administratörer",
+      "grupp": "roll"
+    },
+    {
+      "id": "kommunikatorer",
+      "namn": "Kommunikatörer",
+      "grupp": "roll"
+    },
+    {
+      "id": "verksamhetsutvecklare",
+      "namn": "Verksamhetsutvecklare",
+      "grupp": "roll"
+    },
+    {
+      "id": "ekonomi-och-kvalitet",
+      "namn": "Ekonomi och kvalitet",
+      "grupp": "roll"
+    },
+    {
+      "id": "ledning-och-verksamhetsutveckling",
+      "namn": "Ledning och verksamhetsutveckling",
+      "grupp": "roll"
+    },
+    {
+      "id": "bygg-en-prompt",
+      "namn": "Bygg en prompt",
+      "grupp": "tema"
+    },
+    {
+      "id": "integritet-och-dataskydd",
+      "namn": "Integritet och dataskydd",
+      "grupp": "tema"
+    },
+    {
+      "id": "sa-fungerar-tekniken",
+      "namn": "Så fungerar tekniken",
+      "grupp": "tema"
+    },
+    {
+      "id": "ai-i-moten",
+      "namn": "AI i möten",
+      "grupp": "tema"
+    },
+    {
+      "id": "galna-ideer",
+      "namn": "Galna idéer",
+      "grupp": "tema"
+    }
+  ],
+  "kort": [
+    {
+      "id": "B01",
+      "paket": "bas",
+      "typ": "Tips",
+      "rubrik": "Den ojämna gränsen",
+      "tips": "AI kan vara mycket bra på en uppgift och dålig på en annan som verkar lika svår.",
+      "fraga": "Vilken uppgift i ditt jobb tror du att AI klarar bra, och vilken tror du att den klarar dåligt?",
+      "handledning": "I en studie med 758 konsulter på Boston Consulting Group blev arbetet ungefär 40 % bättre och 25 % snabbare med AI, när uppgiften låg inom vad AI klarar. På en uppgift som såg lika svår ut men låg utanför gick det sämre för dem som använde AI. Var gränsen går går inte att gissa sig till, den måste man pröva.",
+      "kalla": {
+        "namn": "Harvard Business School, Navigating the Jagged Technological Frontier",
+        "url": "https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle"
+      }
+    },
+    {
+      "id": "B02",
+      "paket": "bas",
+      "typ": "Tips",
+      "rubrik": "En halvtimme om dagen?",
+      "tips": "När 20 000 brittiska statsanställda fick prova AI-assistenten Copilot sa de att de sparade i genomsnitt 26 minuter om dagen.",
+      "fraga": "Om du fick 25 minuter extra varje dag, vad skulle du göra med dem? Och vem bestämmer det?",
+      "handledning": "Genomsnittet döljer stora skillnader. 17 % sparade ingen tid alls, medan 14 % sparade en timme eller mer. Siffrorna bygger på vad deltagarna själva uppgav. Fråga gruppen vad som skiljer de som sparar mycket tid från de som inte sparar någon alls.",
+      "kalla": {
+        "namn": "GOV.UK, Microsoft 365 Copilot Experiment: Cross-Government Findings Report (2025)",
+        "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report"
+      }
+    },
+    {
+      "id": "B03",
+      "paket": "bas",
+      "typ": "Tips",
+      "rubrik": "Säker ton, fel fakta",
+      "tips": "45 % av AI-assistenternas svar om nyheter hade minst ett allvarligt fel, enligt en studie som 22 public service-bolag gjorde tillsammans.",
+      "fraga": "Hur kontrollerar du ett AI-svar i ett ämne som du inte själv kan?",
+      "handledning": "Det vanligaste felet gällde källorna. I 31 % av svaren saknades källan, var vilseledande eller stämde inte med påståendet. Ett bra tips är att be om källor och sedan öppna dem. Att en källa finns betyder inte att den säger det som AI påstår.",
+      "kalla": {
+        "namn": "EBU/BBC, News Integrity in AI Assistants (2025)",
+        "url": "https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste"
+      }
+    },
+    {
+      "id": "B04",
+      "paket": "bas",
+      "typ": "Reflektion",
+      "rubrik": "Ju mer du litar, desto mindre granskar du",
+      "tips": "De som litade mycket på AI tänkte mindre kritiskt kring svaren. De som litade på sin egen förmåga granskade mer.",
+      "fraga": "I vilka uppgifter har du slutat dubbelkolla vad AI svarar? Borde du göra det?",
+      "handledning": "Microsoft Research och Carnegie Mellon frågade 319 kunskapsarbetare. Deltagarna granskade svaren mindre när de hade ont om tid och när uppgiften verkade enkel. Ta upp den sortens uppgifter i samtalet.",
+      "kalla": {
+        "namn": "Lee m.fl., The Impact of Generative AI on Critical Thinking (CHI 2025)",
+        "url": "https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/"
+      }
+    },
+    {
+      "id": "B05",
+      "paket": "bas",
+      "typ": "Tips",
+      "rubrik": "Vad får du klistra in?",
+      "tips": "Så fort du klistrar in personuppgifter i ett AI-verktyg gäller dataskyddsförordningen, GDPR.",
+      "fraga": "Vilka uppgifter i ditt jobb innehåller personuppgifter som aldrig får hamna i ett AI-verktyg som organisationen inte har avtal för?",
+      "handledning": "Enligt IMY:s vägledning ska man utgå från GDPR när man använder generativ AI. Ett verktyg som organisationen har avtal för är något annat än en gratistjänst. Om det är oklart frågar man dataskyddsombudet.",
+      "kalla": {
+        "namn": "IMY, GDPR vid användning av generativ AI (2025)",
+        "url": "https://www.imy.se/publikationer/gdpr-vid-anvandning-av-generativ-ai/"
+      }
+    },
+    {
+      "id": "B06",
+      "paket": "bas",
+      "typ": "Dilemma",
+      "rubrik": "Eget verktyg i smyg",
+      "tips": "78 % av dem som använder AI på jobbet har tagit med sig egna AI-verktyg, enligt en undersökning med 31 000 personer i 31 länder.",
+      "fraga": "Vad händer med Bildas information om alla använder sina egna AI-verktyg? Räcker det med ett förbud, eller behövs ett bättre alternativ?",
+      "handledning": "Undersökningen gjordes 2024 av Microsoft och LinkedIn. Låt gruppen fundera på varför man tar med sig sina egna verktyg: saknas ett godkänt verktyg, saknas riktlinjer eller saknas tid?",
+      "kalla": {
+        "namn": "Microsoft och LinkedIn, Work Trend Index 2024",
+        "url": "https://news.microsoft.com/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/"
+      }
+    },
+    {
+      "id": "B07",
+      "paket": "bas",
+      "typ": "Dilemma",
+      "rubrik": "Människan har sista ordet",
+      "tips": "Beslut som fattas med stöd av generativ AI bör ha mänsklig kontroll. Det är en av Diggs och IMY:s riktlinjer för offentlig förvaltning.",
+      "fraga": "Vilka beslut i ditt arbete ska AI aldrig fatta, inte ens som förslag?",
+      "handledning": "Riktlinjerna är skrivna för offentlig förvaltning men passar som måttstock även för ett studieförbund. Mänsklig kontroll innebär att någon faktiskt bedömer förslaget. Att bara klicka på \"godkänn\" räknas inte.",
+      "kalla": {
+        "namn": "Digg och IMY, Riktlinjer för generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai"
+      }
+    },
+    {
+      "id": "B08",
+      "paket": "bas",
+      "typ": "Tips",
+      "rubrik": "Bra på första utkastet",
+      "tips": "När brittiska Department for Work and Pensions provade AI sparade användarna i genomsnitt 19 minuter om dagen. Mest tid sparades på att söka information och skriva mejl.",
+      "fraga": "Vilket skrivjobb gör du varje vecka som du gärna skulle låta AI göra ett första utkast av?",
+      "handledning": "Ett utkast är just ett utkast och ska granskas. Innehåller texten personuppgifter, se kortet \"Vad får du klistra in?\". Be gärna någon i gruppen berätta om ett utkast som blev bra och ett som blev dåligt.",
+      "kalla": {
+        "namn": "GOV.UK, An Evaluation of DWP's Microsoft 365 Copilot Trial (2026)",
+        "url": "https://www.gov.uk/government/publications/an-evaluation-of-dwps-microsoft-copilot-365-trial/an-evaluation-of-dwps-microsoft-365-copilot-trial"
+      }
+    },
+    {
+      "id": "B09",
+      "paket": "bas",
+      "typ": "Reflektion",
+      "rubrik": "Hur känns det?",
+      "tips": "Allt fler använder AI, men färre är positiva. Bland Akavias medlemmar under 30 år sjönk andelen som är positiva till hur AI påverkar arbetslivet på sikt från 70 till 51 % på ett år.",
+      "fraga": "Vad känner du själv inför AI i ditt jobb? Vad skulle få dig att känna annorlunda?",
+      "handledning": "Det här kortet passar som inledning. Det finns inga rätta svar. Låt alla som vill få säga något innan gruppen diskuterar. Undersökningen gjordes i maj 2026 och har 3 325 svar.",
+      "kalla": {
+        "namn": "Akavia, AI-användningen ökar – men optimismen minskar (2026)",
+        "url": "https://via.tt.se/pressmeddelande/4472084/ai-anvandningen-okar-men-optimismen-minskar?lang=sv"
+      }
+    },
+    {
+      "id": "B10",
+      "paket": "bas",
+      "typ": "Utmaning",
+      "rubrik": "Vem syns på bilden?",
+      "tips": "Bloomberg lät en AI skapa över 5 000 bilder av olika yrken. Personerna i de välbetalda yrkena var nästan alltid män med ljus hy, och bilden var skevare än verkligheten.",
+      "fraga": "Be en AI om en bild på \"en cirkelledare\" eller \"en chef\". Vem syns? Vem syns inte?",
+      "handledning": "AI-verktyg lär sig av material från nätet och kan därför förstärka stereotyper. Jämför gärna två olika bildverktyg. Prata sedan om vad det betyder när Bilda använder AI-bilder i sin kommunikation.",
+      "kalla": {
+        "namn": "Bloomberg, Humans Are Biased. Generative AI Is Even Worse (2023)",
+        "url": "https://www.bloomberg.com/graphics/2023-generative-ai-bias/"
+      }
+    },
+    {
+      "id": "B11",
+      "paket": "bas",
+      "typ": "Dilemma",
+      "rubrik": "Säg att du har använt AI?",
+      "tips": "Många organisationer kräver öppenhet. KTH:s riktlinjer, som bygger på Diggs, säger till exempel att man ska vara öppen med hur man använder generativ AI.",
+      "fraga": "När ska en deltagare eller kollega få veta att AI har hjälpt till att skriva en text?",
+      "handledning": "Diskutera var gränsen går: rättstavning, ett första utkast eller en hel text. Låter \"skrivet med stöd av AI\" som en kvalitetsstämpel eller som en varning?",
+      "kalla": {
+        "namn": "KTH, Generella riktlinjer för generativ AI",
+        "url": "https://www.kth.se/student/studier/kurs/generativ-ai/avvagningar-1.1410997"
+      }
+    },
+    {
+      "id": "B12",
+      "paket": "bas",
+      "typ": "Utmaning",
+      "rubrik": "Pröva själv",
+      "tips": "Forskarna bakom BCG-studien säger att man bara kan hitta AI:s gränser genom att pröva tillsammans med sina egna medarbetare, i sitt eget sammanhang.",
+      "fraga": "Välj en uppgift som du gör varje vecka. Gör den en gång med AI och en gång utan. Vad blev bättre, och vad blev sämre?",
+      "handledning": "Det här är ett hemuppdrag till nästa träff. Be deltagarna skriva ner hur lång tid uppgiften tog och hur nöjda de var med resultatet. Jämför sedan i gruppen.",
+      "kalla": {
+        "namn": "Harvard Business School Working Knowledge",
+        "url": "https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle"
+      }
+    },
+    {
+      "id": "A01",
+      "paket": "administratorer",
+      "typ": "Tips",
+      "rubrik": "Mejlberget",
+      "tips": "Brittiska statsanställda lägger ungefär 30 minuter om dagen på mejl. Den brittiska regeringen bedömer att AI kan minska den tiden med mer än 70 %.",
+      "fraga": "Vilka mejl skriver du gång på gång? Vilka ska du alltid skriva själv?",
+      "handledning": "Mejl med standardsvar passar bra för AI. Mejl där relationen, tonen eller ett beslut är viktigt passar sämre. Låt gruppen sortera sina vanligaste mejl i de två högarna.",
+      "kalla": {
+        "namn": "GOV.UK, Landmark government trial shows AI could save civil servants nearly 2 weeks a year",
+        "url": "https://www.gov.uk/government/news/landmark-government-trial-shows-ai-could-save-civil-servants-nearly-2-weeks-a-year"
+      }
+    },
+    {
+      "id": "A02",
+      "paket": "administratorer",
+      "typ": "Dilemma",
+      "rubrik": "Deltagarlistan",
+      "tips": "En kollega vill att AI städar upp en deltagarlista. Listan innehåller namn, personnummer och kommentarer om deltagarnas behov.",
+      "fraga": "Vad gör du? Går det att få hjälp av AI utan att lämna ut uppgifterna?",
+      "handledning": "Personnummer får bara användas när det är klart motiverat, och kommentarer om hälsa är känsliga personuppgifter. Ta bort uppgifterna innan listan går till AI. Ett annat sätt är att be AI skriva en formel eller en instruktion som du själv kör i Excel.",
+      "kalla": {
+        "namn": "IMY, GDPR vid användning av generativ AI (2025)",
+        "url": "https://www.imy.se/publikationer/gdpr-vid-anvandning-av-generativ-ai/"
+      }
+    },
+    {
+      "id": "A03",
+      "paket": "administratorer",
+      "typ": "Utmaning",
+      "rubrik": "Regelverket i sammandrag",
+      "tips": "AI kan sammanfatta en regel eller en anvisning på några sekunder. Men det vanligaste felet i EBU:s studie var att källhänvisningarna inte stämde (31 % av svaren).",
+      "fraga": "Hur kontrollerar du att en sammanfattning av exempelvis reglerna för statsbidrag stämmer?",
+      "handledning": "Be AI citera ordagrant och ange sidnummer, och slå sedan upp citaten. Om ett citat inte finns i originalet duger inte sammanfattningen.",
+      "kalla": {
+        "namn": "EBU/BBC, News Integrity in AI Assistants (2025)",
+        "url": "https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste"
+      }
+    },
+    {
+      "id": "A04",
+      "paket": "administratorer",
+      "typ": "Reflektion",
+      "rubrik": "Frågan du alltid får",
+      "tips": "En assistent i Saia kan byggas på Bildas egna rutiner och svara på vanliga frågor.",
+      "fraga": "Vilken fråga får du oftast från cirkelledare eller deltagare? Skulle en assistent kunna svara på den?",
+      "handledning": "Skriv upp svaren. De blir underlag när rollens assistent i Saia byggs (del 6 i upplägget). Fråga också vilka frågor en människa alltid ska svara på.",
+      "kalla": null
+    },
+    {
+      "id": "K01",
+      "paket": "kommunikatorer",
+      "typ": "Tips",
+      "rubrik": "Journalisterna är oroliga",
+      "tips": "74 % av svenska journalister är rädda för att det blir faktafel när kommunikatörer tar hjälp av AI.",
+      "fraga": "Hur kan ni visa att en text som skrivits med hjälp av AI ändå är granskad?",
+      "handledning": "Siffran kommer från Cisions undersökning State of the Media 2025. Diskutera vilka rutiner som behövs innan något publiceras: vem kontrollerar fakta, och vem godkänner?",
+      "kalla": {
+        "namn": "Dagens PS om Cision, State of the Media 2025",
+        "url": "https://www.dagensps.se/foretag/digitalisering-ai/ai-skrammer-journalister-men-inte-i-praktiken/"
+      }
+    },
+    {
+      "id": "K02",
+      "paket": "kommunikatorer",
+      "typ": "Reflektion",
+      "rubrik": "Ingen tid att lära sig",
+      "tips": "Fyra av tio kommunikatörer använder redan generativ AI, men två av tre säger att de inte har tid att utveckla sin kompetens.",
+      "fraga": "Vad skulle ni kunna sluta göra för att få tid att lära er?",
+      "handledning": "Siffrorna kommer från Sveriges Kommunikatörers kompetenskartläggning 2025. Kortet hör ihop med mallarna för befintliga möten: kan 20 minuter i ett möte som ni redan har räcka?",
+      "kalla": {
+        "namn": "Sveriges Kommunikatörer, Kompetenskartläggning 2025",
+        "url": "https://www.mynewsdesk.com/se/sveriges-kommunikatoerer/pressreleases/ny-rapport-visar-ai-har-blivit-vardag-men-kommunikatoererna-hinner-inte-laera-3411776"
+      }
+    },
+    {
+      "id": "K03",
+      "paket": "kommunikatorer",
+      "typ": "Dilemma",
+      "rubrik": "Bilden till inlägget",
+      "tips": "Ni behöver en bild till ett inlägg om en ny cirkel, och en AI kan göra en på tio sekunder.",
+      "fraga": "Vad ska en AI-bild klara innan den får användas i Bildas kanaler?",
+      "handledning": "Tänk på stereotyper (se kortet \"Vem syns på bilden?\") och på upphovsrätt. Digg och IMY har en egen riktlinje om att bedöma upphovsrätten när man använder generativ AI. Diskutera också om bilden ska märkas som AI-skapad.",
+      "kalla": {
+        "namn": "Digg och IMY, Riktlinjer för generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai"
+      }
+    },
+    {
+      "id": "K04",
+      "paket": "kommunikatorer",
+      "typ": "Tips",
+      "rubrik": "Alla låter likadant",
+      "tips": "Med idéer från AI skrev deltagarna i en studie bättre berättelser. Men berättelserna blev mer lika varandra.",
+      "fraga": "Hur behåller Bilda sin egen röst när alla använder samma verktyg?",
+      "handledning": "Studien publicerades i Science Advances 2024. AI höjde lägstanivån, mest för dem som hade svårast att komma på egna idéer, men gruppen som helhet blev mindre varierad. Fundera på hur en röstguide eller exempeltexter kan styra AI.",
+      "kalla": {
+        "namn": "Doshi och Hauser, Science Advances (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532"
+      }
+    },
+    {
+      "id": "V01",
+      "paket": "verksamhetsutvecklare",
+      "typ": "Tips",
+      "rubrik": "95 procent fastnar",
+      "tips": "Enligt en rapport från MIT gav 95 % av företagens AI-piloter ingen mätbar effekt på resultatet. Problemet var sällan tekniken, utan att den inte passade in i arbetet.",
+      "fraga": "Vad skiljer ett AI-försök som blir en del av vardagen från ett som läggs ner efter piloten?",
+      "handledning": "Rapporten heter The GenAI Divide (2025) och bygger på intervjuer och enkäter i amerikanska företag. Använd siffran för att starta samtalet, inte som en sanning om Bilda.",
+      "kalla": {
+        "namn": "Fortune via Yahoo Finance, MIT report: 95% of generative AI pilots at companies are failing",
+        "url": "https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html"
+      }
+    },
+    {
+      "id": "V02",
+      "paket": "verksamhetsutvecklare",
+      "typ": "Dilemma",
+      "rubrik": "Köpa eller bygga?",
+      "tips": "I samma MIT-rapport lyckades köpta verktyg och samarbeten i ungefär två fall av tre. Lösningar som företagen byggt själva lyckades bara en tredjedel så ofta.",
+      "fraga": "När ska Bilda bygga egna assistenter, och när räcker det som redan finns?",
+      "handledning": "Koppla frågan till Saia. En assistent som är byggd på verktyg som redan finns är något annat än ett eget system. Fråga vem som ska sköta och uppdatera lösningen om ett år.",
+      "kalla": {
+        "namn": "Fortune via AOL, MIT report: 95% of generative AI pilots at companies are failing",
+        "url": "https://www.aol.com/finance/mit-report-95-generative-ai-105412029.html"
+      }
+    },
+    {
+      "id": "V03",
+      "paket": "verksamhetsutvecklare",
+      "typ": "Reflektion",
+      "rubrik": "AI vid sidan av",
+      "tips": "Bara 40 % av företagen i MIT-rapporten hade köpt en officiell AI-tjänst. Ändå använde medarbetarna i mer än 90 % av företagen egna AI-verktyg i jobbet.",
+      "fraga": "Vad kan ni lära er av de kollegor som redan använder AI på egen hand?",
+      "handledning": "Den som använder AI på egen hand har ofta redan hittat de uppgifter där AI är till nytta. Bjud in dem att berätta, i stället för att se det som ett problem. Kortet hör ihop med \"Eget verktyg i smyg\" i baskortleken.",
+      "kalla": {
+        "namn": "Campus Technology, MIT Report: Most Organizations See No Business Return on Gen AI Investments",
+        "url": "https://campustechnology.com/articles/2025/08/26/mit-report-most-organizations-see-no-business-return-on-gen-ai-investments.aspx?p=1"
+      }
+    },
+    {
+      "id": "V04",
+      "paket": "verksamhetsutvecklare",
+      "typ": "Dilemma",
+      "rubrik": "Mät rätt sak",
+      "tips": "I det brittiska försöket blev det 26 sparade minuter om dagen när man frågade användarna. En myndighet som räknade på ett annat sätt kom fram till 19 minuter.",
+      "fraga": "Hur ska Bilda veta om AI faktiskt gör nytta? Vad ska ni mäta?",
+      "handledning": "Det man själv tror att man sparar och det som går att mäta skiljer sig ofta åt. Diskutera om ni ska mäta tid, kvalitet, hur nöjda medarbetarna är eller något annat. Bestäm det innan ni börjar.",
+      "kalla": {
+        "namn": "GOV.UK, An Evaluation of DWP's Microsoft 365 Copilot Trial (2026)",
+        "url": "https://www.gov.uk/government/publications/an-evaluation-of-dwps-microsoft-copilot-365-trial/an-evaluation-of-dwps-microsoft-365-copilot-trial"
+      }
+    },
+    {
+      "id": "E01",
+      "paket": "ekonomi-och-kvalitet",
+      "typ": "Utmaning",
+      "rubrik": "Låt kalkylbladet räkna",
+      "tips": "Språkmodeller kan resonera bra om ekonomi men räknar ofta fel när en beräkning har flera steg.",
+      "fraga": "Be AI att skriva en Excel-formel i stället för att räkna ut svaret. Vilket av sätten litar du mest på?",
+      "handledning": "En studie som testade flera stora språkmodeller på uppgifter för auktoriserade revisorer visade just det mönstret. Tumregeln är att AI förklarar och skriver formler, medan kalkylprogrammet räknar.",
+      "kalla": {
+        "namn": "Large Language Models Acing Chartered Accountancy (arXiv 2025)",
+        "url": "https://arxiv.org/pdf/2506.21031"
+      }
+    },
+    {
+      "id": "E02",
+      "paket": "ekonomi-och-kvalitet",
+      "typ": "Dilemma",
+      "rubrik": "Fritextsvaren",
+      "tips": "AI kan sortera hundratals fritextsvar från deltagarenkäter i teman på några minuter.",
+      "fraga": "Hur skulle ni kunna använda AI för fritextsvaren utan att lämna ut personuppgifter? Hur kontrollerar ni att temana stämmer?",
+      "handledning": "Fritextsvar innehåller ofta namn och personliga detaljer. Ta bort dem först, eller använd ett verktyg som organisationen har avtal för. Läs några av svaren själva och jämför med de teman som AI hittade.",
+      "kalla": {
+        "namn": "IMY, GDPR vid användning av generativ AI (2025)",
+        "url": "https://www.imy.se/publikationer/gdpr-vid-anvandning-av-generativ-ai/"
+      }
+    },
+    {
+      "id": "E03",
+      "paket": "ekonomi-och-kvalitet",
+      "typ": "Reflektion",
+      "rubrik": "Krav på leverantören",
+      "tips": "Digg och IMY råder organisationer att fatta genomtänkta beslut om att skaffa generativ AI. De ska också klargöra vem som ansvarar för personuppgifterna och vem som bara hanterar dem åt organisationen.",
+      "fraga": "Vilka tre krav skulle ni ställa på en leverantör av AI?",
+      "handledning": "Vanliga krav är ett avtal om personuppgiftsbiträde, var datan lagras, att datan inte används för att träna modellen och hur man kan avsluta avtalet. Jämför med det som gäller för Saia i dag.",
+      "kalla": {
+        "namn": "Digg och IMY, Riktlinjer för generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai"
+      }
+    },
+    {
+      "id": "E04",
+      "paket": "ekonomi-och-kvalitet",
+      "typ": "Tips",
+      "rubrik": "Stickprov",
+      "tips": "När man har ont om tid och uppgiften verkar enkel granskar man AI:s svar mindre noga.",
+      "fraga": "Vilken enkel rutin för stickprov skulle fungera för underlag som tagits fram med AI hos er?",
+      "handledning": "Resultatet kommer från Microsoft Researchs studie med 319 kunskapsarbetare. Ett stickprov kan vara att någon annan än den som skrev underlaget kontrollerar varje tionde underlag.",
+      "kalla": {
+        "namn": "Lee m.fl., The Impact of Generative AI on Critical Thinking (CHI 2025)",
+        "url": "https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/"
+      }
+    },
+    {
+      "id": "L01",
+      "paket": "ledning-och-verksamhetsutveckling",
+      "typ": "Dilemma",
+      "rubrik": "Policy först?",
+      "tips": "Den första av Diggs och IMY:s riktlinjer är att införa en AI-policy.",
+      "fraga": "Vad måste stå i Bildas AI-policy? Vad ska ni medvetet lämna öppet, så att medarbetarna vågar pröva?",
+      "handledning": "En policy som är för detaljerad blir snabbt inaktuell, och en som är för vag hjälper ingen. Försök skilja på principer som håller över tid och instruktioner för verktyg som behöver bytas ut när verktygen ändras.",
+      "kalla": {
+        "namn": "Digg och IMY, Riktlinjer för generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai"
+      }
+    },
+    {
+      "id": "L02",
+      "paket": "ledning-och-verksamhetsutveckling",
+      "typ": "Tips",
+      "rubrik": "Lagkrav på AI-kunnighet",
+      "tips": "Enligt EU:s AI-förordning (artikel 4) ska organisationer som använder AI-system arbeta för att personalen har kunskap om AI.",
+      "fraga": "Hur kan Bilda visa att man tar ansvar för medarbetarnas kunskap om AI?",
+      "handledning": "Artikeln ändrades 2026. Nu krävs ingen bestämd nivå, men skyldigheten finns kvar. Nationella myndigheter har tillsyn över reglerna från den 2 augusti 2026. Det här projektet är en del av svaret.",
+      "kalla": {
+        "namn": "Europeiska kommissionen, AI-kompetens: frågor och svar",
+        "url": "https://digital-strategy.ec.europa.eu/sv/faqs/ai-literacy-questions-answers"
+      }
+    },
+    {
+      "id": "L03",
+      "paket": "ledning-och-verksamhetsutveckling",
+      "typ": "Reflektion",
+      "rubrik": "Omställningen",
+      "tips": "Digg och IMY råder organisationer att undersöka hur arbetsplatsen påverkas av generativ AI och att förbereda omställningen.",
+      "fraga": "Vilka arbetsuppgifter förändras först? Hur får de som gör uppgifterna vara med och bestämma?",
+      "handledning": "Riktlinjen finns under rubriken arbetsrätt. Ta upp vilken roll de fackliga organisationerna har och hur förändringen kommuniceras innan något införs.",
+      "kalla": {
+        "namn": "Digg och IMY, Riktlinjer för generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai"
+      }
+    },
+    {
+      "id": "L04",
+      "paket": "ledning-och-verksamhetsutveckling",
+      "typ": "Reflektion",
+      "rubrik": "Vem lär sig, och på vems tid?",
+      "tips": "Bara 39 % av dem som använder AI på jobbet har fått utbildning av sin arbetsgivare.",
+      "fraga": "Vem lär sig AI hos er i dag, och på vems tid?",
+      "handledning": "Siffran kommer från Microsofts och LinkedIns Work Trend Index 2024. Diskutera om ni ger alla tid att lära sig eller om de som redan är intresserade drar ifrån.",
+      "kalla": {
+        "namn": "Microsoft och LinkedIn, Work Trend Index 2024",
+        "url": "https://news.microsoft.com/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/"
+      }
+    },
+    {
+      "id": "P01",
+      "paket": "bygg-en-prompt",
+      "typ": "Utmaning",
+      "rubrik": "Ge sammanhang",
+      "tips": "Skriv samma fråga två gånger. Först kort, och sedan med roll, mål, målgrupp och det format du vill ha svaret i.",
+      "fraga": "Vad blev annorlunda i svaret?",
+      "handledning": "I BCG-studien blev resultatet ännu lite bättre för dem som fick en kort genomgång av hur man skriver prompter. Det handlar mer om att tänka igenom vad man vill ha än om att kunna särskilda knep.",
+      "kalla": {
+        "namn": "MIT, Generative AI – productivity boon or bane?",
+        "url": "https://gof.mit.edu/?p=1293"
+      }
+    },
+    {
+      "id": "P02",
+      "paket": "bygg-en-prompt",
+      "typ": "Utmaning",
+      "rubrik": "Be om mothugg",
+      "tips": "Be AI hitta de tre svagaste punkterna i en text som du själv har skrivit.",
+      "fraga": "Var kritiken rimlig? Hade du vågat be en kollega om samma sak?",
+      "handledning": "AI håller gärna med den som frågar. Att uttryckligen be om invändningar är ett enkelt sätt att få ut mer av verktyget. Tänk på att inte klistra in personuppgifter.",
+      "kalla": null
+    },
+    {
+      "id": "P03",
+      "paket": "bygg-en-prompt",
+      "typ": "Utmaning",
+      "rubrik": "Visa ett exempel",
+      "tips": "Klistra in en bra text som ni redan har skrivit och be AI skriva en ny i samma stil.",
+      "fraga": "Blev resultatet bättre än när du bara beskrev vad du ville ha?",
+      "handledning": "Ett exempel säger ofta mer än en lång beskrivning. Kontrollera att exemplet inte innehåller personuppgifter eller något som inte får spridas.",
+      "kalla": null
+    },
+    {
+      "id": "I01",
+      "paket": "integritet-och-dataskydd",
+      "typ": "Dilemma",
+      "rubrik": "Är det en personuppgift?",
+      "tips": "\"Cirkelledaren i Malå som var sjukskriven i våras.\" Här står inget namn, men är det ändå en personuppgift?",
+      "fraga": "Hur skulle du skriva om meningen så att den går att använda med AI?",
+      "handledning": "Ja, troligen är det en personuppgift. Personen kan identifieras indirekt på en liten ort, och en sjukskrivning är en uppgift om hälsa, alltså en känslig personuppgift. Låt gruppen hitta fler exempel från sin egen vardag.",
+      "kalla": {
+        "namn": "IMY, GDPR vid användning av generativ AI (2025)",
+        "url": "https://www.imy.se/publikationer/gdpr-vid-anvandning-av-generativ-ai/"
+      }
+    },
+    {
+      "id": "I02",
+      "paket": "integritet-och-dataskydd",
+      "typ": "Reflektion",
+      "rubrik": "Vem ansvarar?",
+      "tips": "Digg och IMY råder organisationer att klargöra vem som är personuppgiftsansvarig och vem som är personuppgiftsbiträde.",
+      "fraga": "Vem ansvarar för personuppgifterna när du använder Saia: Bilda, leverantören eller du själv?",
+      "handledning": "Organisationen är normalt personuppgiftsansvarig, och leverantören är biträde med ett avtal. När man använder en gratistjänst finns det oftast inget sådant avtal.",
+      "kalla": {
+        "namn": "Digg och IMY, Riktlinjer för generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai"
+      }
+    },
+    {
+      "id": "I03",
+      "paket": "integritet-och-dataskydd",
+      "typ": "Reflektion",
+      "rubrik": "Var hamnar texten?",
+      "tips": "Digg och IMY råder organisationer att undersöka om personuppgifter förs över till länder utanför EU när de använder AI.",
+      "fraga": "Vet du i vilket land det hamnar som du skriver till ett AI-verktyg?",
+      "handledning": "Ta reda på svaret för Saia och för de verktyg som deltagarna använder privat. Det är ofta svårt att få fram, och det är i sig något att prata om.",
+      "kalla": {
+        "namn": "Digg och IMY, Riktlinjer för generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai"
+      }
+    },
+    {
+      "id": "T01",
+      "paket": "sa-fungerar-tekniken",
+      "typ": "Tips",
+      "rubrik": "Nästa ord",
+      "tips": "En språkmodell räknar ut hur troligt det är att olika ord kommer härnäst, och upprepar det ord för ord.",
+      "fraga": "Vad betyder det för hur mycket man kan lita på ett svar?",
+      "handledning": "Modellen är byggd för att svara troligt, inte för att svara sant. För det mesta blir det rätt, eftersom det som är sant ofta också är troligt, men inte alltid. Kortet hör ihop med \"Varför hittar den på?\".",
+      "kalla": {
+        "namn": "Fast Company, Google did the math on AI's energy footprint (2025)",
+        "url": "https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint"
+      }
+    },
+    {
+      "id": "T02",
+      "paket": "sa-fungerar-tekniken",
+      "typ": "Tips",
+      "rubrik": "Vad kostar en fråga?",
+      "tips": "Enligt Google drar en vanlig textfråga till Gemini ungefär lika mycket el som en tv som är på i nio sekunder, och den förbrukar omkring fem droppar vatten.",
+      "fraga": "Spelar det någon roll för hur du använder AI? Vad mer än el borde räknas in?",
+      "handledning": "Siffrorna gäller en genomsnittlig fråga i maj 2025 och kommer från Google självt. Frågor till modeller som resonerar i flera steg, och frågor om bilder och video, drar mer. Räkna gärna på hur mycket det blir för hela Bilda under ett år.",
+      "kalla": {
+        "namn": "Google Cloud, Measuring the environmental impact of AI inference (2025)",
+        "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"
+      }
+    },
+    {
+      "id": "T03",
+      "paket": "sa-fungerar-tekniken",
+      "typ": "Reflektion",
+      "rubrik": "Varför hittar den på?",
+      "tips": "En modell som är byggd för att ge troliga svar kan ge ett svar som låter troligt men är påhittat. I EBU:s studie hade 20 % av svaren allvarliga fel, bland annat påhittade detaljer.",
+      "fraga": "I vilka uppgifter hos er gör ett påhittat svar mest skada?",
+      "handledning": "Påhittade svar är vanligast när modellen saknar underlag, till exempel om små orter, nya händelser eller interna förhållanden. Låt gruppen pröva med en fråga om sin egen avdelning.",
+      "kalla": {
+        "namn": "EBU/BBC, News Integrity in AI Assistants (2025)",
+        "url": "https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste"
+      }
+    },
+    {
+      "id": "M01",
+      "paket": "ai-i-moten",
+      "typ": "Dilemma",
+      "rubrik": "Spela in mötet?",
+      "tips": "IMY har prövat AI-transkribering i socialtjänsten i Kalmar tillsammans med kommunen. Frågorna gällde rättslig grund, mänsklig kontroll och säkerhet.",
+      "fraga": "Vad ska mötesdeltagarna få veta innan ni slår på AI-anteckningar? Får någon säga nej?",
+      "handledning": "Ett studieförbund är inte socialtjänsten, men frågorna är desamma. Diskutera vem som får läsa utskriften, hur länge den sparas och vad som händer om någon vill avstå.",
+      "kalla": {
+        "namn": "IMY, Transkribering inom socialtjänsten (2026)",
+        "url": "https://www.imy.se/globalassets/dokument/rapporter/transkribering-inom-socialtjansten.pdf"
+      }
+    },
+    {
+      "id": "M02",
+      "paket": "ai-i-moten",
+      "typ": "Utmaning",
+      "rubrik": "Vem fattade beslutet?",
+      "tips": "Låt AI sammanfatta ett möte och jämför sammanfattningen med era egna anteckningar.",
+      "fraga": "Fick AI med besluten rätt? Vem ansvarar för protokollet?",
+      "handledning": "Det AI oftast missar är vem som ska göra vad och vad som faktiskt beslutades. Ett protokoll ska alltid justeras av en människa.",
+      "kalla": null
+    },
+    {
+      "id": "M03",
+      "paket": "ai-i-moten",
+      "typ": "Utmaning",
+      "rubrik": "Bättre dagordning",
+      "tips": "Klistra in kallelsen och be AI föreslå tre frågor som mötet borde besvara.",
+      "fraga": "Blev mötet bättre av det? Vad hade ni själva missat?",
+      "handledning": "Övningen passar som en 20-minutersövning i ett möte som ni redan har. Den visar en användning av AI som inte kräver några personuppgifter.",
+      "kalla": null
+    },
+    {
+      "id": "G01",
+      "paket": "galna-ideer",
+      "typ": "Utmaning",
+      "rubrik": "Först själv, sedan AI",
+      "tips": "Brainstorma i fem minuter utan AI. Be sedan AI om tio idéer.",
+      "fraga": "Vilka idéer kom bara ni på? Vilka kom bara AI på?",
+      "handledning": "Forskning visar att idéer från AI gör det enskilda resultatet bättre men gruppens idéer mer lika varandra. Därför är det bra att tänka själva först. Se också kortet \"Alla låter likadant\".",
+      "kalla": {
+        "namn": "Doshi och Hauser, Science Advances (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532"
+      }
+    },
+    {
+      "id": "G02",
+      "paket": "galna-ideer",
+      "typ": "Reflektion",
+      "rubrik": "AI i studiecirkeln",
+      "tips": "Tänk er att en AI är med som deltagare i en studiecirkel och har en egen roll.",
+      "fraga": "Vilken roll skulle göra cirkeln bättre? Vilken skulle förstöra den?",
+      "handledning": "Det här kortet ska vara lekfullt. Låt gruppen hitta på roller, till exempel djävulens advokat, den som tar anteckningar eller en gäst från 1800-talet. Prata sedan om vad samtalet mellan människor ger som en AI inte kan ge.",
+      "kalla": null
+    },
+    {
+      "id": "G03",
+      "paket": "galna-ideer",
+      "typ": "Utmaning",
+      "rubrik": "Det omöjliga uppdraget",
+      "tips": "Be AI om tio absurda sätt att locka nya deltagare till Bilda.",
+      "fraga": "Välj den galnaste idén och gör den genomförbar. Hur ser den ut nu?",
+      "handledning": "Galna förslag kan få gruppen att tänka på nya sätt. Idéerna kommer från AI, men det är gruppen som gör dem användbara.",
+      "kalla": null
+    }
+  ]
+}
