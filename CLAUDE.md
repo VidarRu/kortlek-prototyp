@@ -141,7 +141,8 @@ README.md ska vara kort och skriven på svenska. Den ska förklara vad demon är
 
 ## Utseende
 
-- Lugnt och varmt, ungefär som tryckt papper. Det ska inte se ut som ett blått techföretag. Använd gärna en serifftypsnitt på kortens rubriker och ett tydligt sans-serif i brödtexten.
+- Mörkt tema (ändrat på Vidars önskemål): nästan svart bakgrund, orange accenter och kanter, och vita kort med svart text för hög kontrast. Gruppfärgerna syns i kortens färgband. Serifftypsnitt på kortens rubriker och ett tydligt sans-serif i brödtexten.
+- En kort introduktion där texten rullar upp visas första gången man öppnar sidan. Den går att öppna igen via "Så funkar det".
 - Stor text som är lätt att läsa, god kontrast (WCAG AA), synlig markering vid tangentbordsnavigering och respekt för `prefers-reduced-motion`.
 - Det ska fungera på mobil (en kolumn) och på stor skärm.
 

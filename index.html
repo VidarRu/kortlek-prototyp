@@ -19,6 +19,7 @@
       <button type="button" class="nav-knapp" data-vy="skapa">Skapa eget kort</button>
       <button type="button" class="nav-knapp" data-vy="mina">Mina kort</button>
     </nav>
+    <button type="button" class="nav-knapp nav-hjalp" id="visa-intro" aria-label="Så funkar det"><span class="hjalp-text" aria-hidden="true">Så funkar det</span><span class="hjalp-ikon" aria-hidden="true">?</span></button>
   </header>
 
   <main id="innehall" tabindex="-1">
@@ -142,6 +143,23 @@
       <div id="mina-lista"></div>
     </section>
   </main>
+
+  <dialog class="intro" id="intro" aria-labelledby="intro-rubrik">
+    <div class="intro-inre">
+      <h2 id="intro-rubrik" class="rulla" style="--i:0">Så samtalar ni med kortleken</h2>
+      <p class="intro-ingress rulla" style="--i:1">Ett kort i taget, på en delad skärm eller runt ett bord.</p>
+      <ol class="intro-steg">
+        <li class="rulla" style="--i:2"><span class="intro-nummer" aria-hidden="true">1</span><span><strong>Välj paket</strong><span class="text">Börja med baskortleken och lägg till ett rollpaket eller ett tema.</span></span></li>
+        <li class="rulla" style="--i:3"><span class="intro-nummer" aria-hidden="true">2</span><span><strong>Starta samtalet</strong><span class="text">Korten blandas. Dela skärmen och tryck på Helskärm, så syns texten för alla.</span></span></li>
+        <li class="rulla" style="--i:4"><span class="intro-nummer" aria-hidden="true">3</span><span><strong>Prata om frågan</strong><span class="text">Läs framsidan högt och låt gruppen svara på frågan i fetstil.</span></span></li>
+        <li class="rulla" style="--i:5"><span class="intro-nummer" aria-hidden="true">4</span><span><strong>Vänd kortet</strong><span class="text">Baksidan är till dig som leder samtalet, med handledning och källa. Klicka på kortet eller tryck på mellanslag.</span></span></li>
+        <li class="rulla" style="--i:6"><span class="intro-nummer" aria-hidden="true">5</span><span><strong>Gör egna kort</strong><span class="text">Skriv en erfarenhet eller en fråga, så gör AI om den till ett kort som du kan ändra.</span></span></li>
+      </ol>
+      <div class="knapprad rulla" style="--i:7">
+        <button type="button" class="knapp knapp-primar" id="stang-intro">Kom igång</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="sidfot">
     <p>Demo framtagen av AI-Folkbildaren och DigiGuiden inför offert till Studieförbundet Bilda.</p>

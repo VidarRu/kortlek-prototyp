@@ -4,6 +4,7 @@
 
 const LAGRING_KORT = 'kortlek-egna-kort';
 const LAGRING_AI = 'kortlek-ai-raknare';
+const LAGRING_INTRO = 'kortlek-intro-sedd';
 // Bara en spärr i gränssnittet, inget riktigt skydd: den går att kringgå genom att
 // rensa webbläsarens lagring. Det riktiga skyddet är kreditgränsen på OpenRouter-nyckeln.
 const AI_MAX_PER_DAG = 20;
@@ -283,8 +284,10 @@ function startaSamtal(lek, index = 0) {
   lage.lek = lek;
   lage.index = index;
   visaVy('samtal', { fokus: false });
-  window.scrollTo(0, 0);
   visaKort();
+  // På små skärmar rullar vi förbi sidhuvudet så att kortet och pilarna syns samtidigt.
+  if (window.matchMedia('(max-width: 760px)').matches) $('vy-samtal').scrollIntoView({ block: 'start' });
+  else window.scrollTo(0, 0);
   $('vand').focus({ preventScroll: true });
 }
 
@@ -551,6 +554,31 @@ function visaBekraftelse(li, kort, tabortKnapp) {
   avbryt.focus();
 }
 
+// ---------- Introduktion ----------
+
+function visaIntro() {
+  const d = $('intro');
+  if (d.open || typeof d.showModal !== 'function') return;
+  d.showModal();
+  $('stang-intro').focus();
+}
+
+function introSedd() {
+  try {
+    return localStorage.getItem(LAGRING_INTRO) === 'ja';
+  } catch {
+    return false;
+  }
+}
+
+function markeraIntroSedd() {
+  try {
+    localStorage.setItem(LAGRING_INTRO, 'ja');
+  } catch {
+    // Då visas introduktionen igen nästa gång, vilket inte gör något.
+  }
+}
+
 // ---------- Händelser ----------
 
 function kopplaHandelser() {
@@ -562,6 +590,12 @@ function kopplaHandelser() {
     });
   }
 
+  $('visa-intro').addEventListener('click', visaIntro);
+  $('stang-intro').addEventListener('click', () => $('intro').close());
+  $('intro').addEventListener('close', markeraIntroSedd);
+  // Klick på den mörka bakgrunden utanför rutan stänger också.
+  $('intro').addEventListener('click', (e) => { if (e.target === $('intro')) $('intro').close(); });
+
   $('starta-samtal').addEventListener('click', () => startaSamtal(blanda(valdaKort())));
   $('bladdra').addEventListener('click', () => { ritaBladdra(); visaVy('bladdra'); });
 
@@ -570,6 +604,24 @@ function kopplaHandelser() {
     vand();
   });
   $('vand').addEventListener('click', vand);
+
+  // Svep åt vänster eller höger på kortet för att byta kort (mobil och surfplatta).
+  let svepStart = null;
+  $('kort').addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0];
+    svepStart = { x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  $('kort').addEventListener('touchend', (e) => {
+    if (!svepStart) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - svepStart.x;
+    const dy = t.clientY - svepStart.y;
+    svepStart = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      e.preventDefault(); // inget klick, alltså ingen vändning
+      stega(dx < 0 ? 1 : -1);
+    }
+  });
   $('foregaende').addEventListener('click', () => stega(-1));
   $('nasta').addEventListener('click', () => stega(1));
   $('blanda').addEventListener('click', blandaOm);
@@ -584,7 +636,7 @@ function kopplaHandelser() {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (lage.vy !== 'samtal' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (lage.vy !== 'samtal' || $('intro').open || e.altKey || e.ctrlKey || e.metaKey) return;
     const mal = e.target;
     const interaktiv = mal.closest && mal.closest('button, a, input, textarea, select, [contenteditable]');
     if (e.key === 'ArrowRight') { e.preventDefault(); stega(1); }
@@ -622,6 +674,7 @@ async function starta() {
     return;
   }
   visaVy('start', { fokus: false });
+  if (!introSedd()) visaIntro();
 }
 
 starta();
