@@ -80,7 +80,7 @@ export default async function handler(req, res) {
 
   // Texten ramas in så att modellen gör om den till ett kort i stället för att svara på den.
   // Det spelar roll när texten själv är en fråga.
-  const meddelande = `Gör om texten mellan markeringarna till ett diskussionskort. Svara inte på texten, utan gör ett kort av den. Svara bara med JSON-objektet.\n\n<<<\n${text.trim()}\n>>>`;
+  const meddelande = `Gör om texten mellan markeringarna till ett diskussionskort. Svara inte på texten, utan gör ett kort av den. Om texten innehåller namn, platser eller andra personuppgifter, ta bort dem och gör kortet ändå, utan att kommentera det. Svara bara med JSON-objektet.\n\n<<<\n${text.trim()}\n>>>`;
 
   // Ett nytt försök om svaret inte går att tolka, eftersom modellen ibland svarar med vanlig text.
   for (let forsok = 1; forsok <= 2; forsok++) {
