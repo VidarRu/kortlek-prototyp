@@ -20,6 +20,28 @@ const TYPER = ['Tips', 'Dilemma', 'Utmaning', 'Reflektion'];
 const MAXLANGD = { rubrik: 60, tips: 280, fraga: 220, handledning: 500 };
 const MAX_TECKEN = 1000;
 
+// Tvingar modellen att svara med ett JSON-objekt med exakt de här fälten (structured outputs).
+// Modeller som inte stöder det svarar som vanligt, och då tar tolkaSvar och det extra försöket hand om svaret.
+const SVARSFORMAT = {
+  type: 'json_schema',
+  json_schema: {
+    name: 'kort',
+    strict: true,
+    schema: {
+      type: 'object',
+      properties: {
+        rubrik: { type: 'string' },
+        typ: { type: 'string', enum: TYPER },
+        tips: { type: 'string' },
+        fraga: { type: 'string' },
+        handledning: { type: 'string' },
+      },
+      required: ['rubrik', 'typ', 'tips', 'fraga', 'handledning'],
+      additionalProperties: false,
+    },
+  },
+};
+
 function svara(res, status, data) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -101,6 +123,7 @@ export default async function handler(req, res) {
             { role: 'system', content: SYSTEMPROMPT },
             { role: 'user', content: meddelande },
           ],
+          response_format: SVARSFORMAT,
         }),
         signal: AbortSignal.timeout(25000),
       });
