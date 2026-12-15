@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:04,800
+Kortlek: AI på jobbet. Så fungerar demon: samtal med kortleken och ett eget kort med AI.
+
+2
+00:00:05,577 --> 00:00:12,109
+Det här är en digital kortlek för samtal om AI på jobbet.
+
+3
+00:00:12,259 --> 00:00:20,802
+Första gången man öppnar sidan visas en kort introduktion.
+
+4
+00:00:20,952 --> 00:00:28,661
+Den går att öppna igen via ”Så funkar det” uppe till höger.
+
+5
+00:00:28,811 --> 00:00:35,398
+Börja med att välja vilka paket ni vill samtala om.
+
+6
+00:00:35,548 --> 00:00:44,004
+Baskortleken är grön, rollpaketen är blå och temapaketen är orange.
+
+7
+00:00:44,154 --> 00:00:51,411
+Klicka på en bricka för att välja den. Här väljer vi Kommunikatörer.
+
+8
+00:00:51,561 --> 00:00:56,458
+”Starta samtal” blandar korten i de valda paketen.
+
+9
+00:00:56,608 --> 00:01:04,815
+Korten visas ett i taget. Överst står vilket kort ni är på.
+
+10
+00:01:04,965 --> 00:01:12,095
+”Helskärm” gör kortet stort. Det passar när ni delar skärmen i Teams.
+
+11
+00:01:12,245 --> 00:01:22,099
+Framsidan har ett tips och en fråga i fetstil som gruppen pratar om.
+
+12
+00:01:22,249 --> 00:01:27,829
+Klicka på kortet, eller tryck på mellanslag, för att vända det.
+
+13
+00:01:27,979 --> 00:01:37,031
+Baksidan är till samtalsledaren, med handledning och källa.
+
+14
+00:01:37,181 --> 00:01:49,608
+Pilknapparna, eller piltangenterna, byter kort.
+
+15
+00:01:49,758 --> 00:01:54,884
+Nu gör vi ett eget kort med hjälp av AI.
+
+16
+00:01:55,034 --> 00:02:04,228
+Skriv en fråga, ett tips eller en erfarenhet. Skriv inga personuppgifter.
+
+17
+00:02:04,378 --> 00:02:11,985
+Tryck på ”Gör om till kort”. AI skriver kortet på några sekunder.
+
+18
+00:02:12,135 --> 00:02:20,679
+Granska kortet. Alla fält går att ändra innan du sparar.
+
+19
+00:02:20,829 --> 00:02:27,327
+Till höger syns hur kortets framsida blir.
+
+20
+00:02:27,477 --> 00:02:32,686
+Spara kortet i ”Mina kort”. Det sparas i webbläsaren.
+
+21
+00:02:32,836 --> 00:02:42,483
+Under ”Mina kort” kan du ändra eller ta bort dina egna kort.
+
+22
+00:02:42,633 --> 00:02:50,673
+Egna kort blir ett eget paket, i lila, som kan blandas med de andra.
+
+23
+00:02:52,527 --> 00:02:58,327
+Demo framtagen av AI-Folkbildaren och DigiGuiden inför offert till Studieförbundet Bilda.
