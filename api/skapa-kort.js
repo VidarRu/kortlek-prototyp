@@ -78,41 +78,56 @@ export default async function handler(req, res) {
   const modell = process.env.OPENROUTER_MODEL;
   if (!nyckel || !modell) return svara(res, 500, { fel: 'AI-tjänsten är inte konfigurerad.' });
 
-  let innehall;
-  try {
-    const svar = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${nyckel}`,
-        'Content-Type': 'application/json',
-        'X-Title': 'Kortlek AI pa jobbet (demo)',
-      },
-      body: JSON.stringify({
-        model: modell,
-        max_tokens: 600,
-        temperature: 0.4,
-        messages: [
-          { role: 'system', content: SYSTEMPROMPT },
-          { role: 'user', content: text.trim() },
-        ],
-      }),
-      signal: AbortSignal.timeout(25000),
-    });
-    if (!svar.ok) {
-      console.error(`OpenRouter svarade med status ${svar.status}`);
-      return svara(res, 502, { fel: 'AI-tjänsten svarade inte som väntat.' });
-    }
-    const data = await svar.json();
-    innehall = data?.choices?.[0]?.message?.content;
-  } catch (e) {
-    console.error(`Anropet till OpenRouter misslyckades: ${e.name}`);
-    return svara(res, 502, { fel: 'Kunde inte nå AI-tjänsten.' });
-  }
+  // Texten ramas in så att modellen gör om den till ett kort i stället för att svara på den.
+  // Det spelar roll när texten själv är en fråga.
+  const meddelande = `Gör om texten mellan markeringarna till ett diskussionskort. Svara inte på texten, utan gör ett kort av den. Svara bara med JSON-objektet.\n\n<<<\n${text.trim()}\n>>>`;
 
-  try {
-    return svara(res, 200, tolkaSvar(innehall));
-  } catch (e) {
-    console.error(`Kunde inte tolka AI-svaret: ${e.message}`);
-    return svara(res, 502, { fel: 'AI-tjänsten gav ett svar som inte gick att tolka.' });
+  // Ett nytt försök om svaret inte går att tolka, eftersom modellen ibland svarar med vanlig text.
+  for (let forsok = 1; forsok <= 2; forsok++) {
+    let innehall;
+    try {
+      const svar = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${nyckel}`,
+          'Content-Type': 'application/json',
+          'X-Title': 'Kortlek AI pa jobbet (demo)',
+        },
+        body: JSON.stringify({
+          model: modell.trim(),
+          max_tokens: 600,
+          temperature: 0.4,
+          messages: [
+            { role: 'system', content: SYSTEMPROMPT },
+            { role: 'user', content: meddelande },
+          ],
+        }),
+        signal: AbortSignal.timeout(25000),
+      });
+      if (!svar.ok) {
+        // OpenRouters felmeddelande innehåller inte nyckeln, så det går bra att logga.
+        const fel = await svar.json().catch(() => null);
+        console.error(`OpenRouter svarade med status ${svar.status}: ${String(fel?.error?.message ?? '').slice(0, 200)}`);
+        return svara(res, 502, { fel: 'AI-tjänsten svarade inte som väntat.' });
+      }
+      const data = await svar.json();
+      innehall = textUrSvar(data?.choices?.[0]?.message?.content);
+      return svara(res, 200, tolkaSvar(innehall));
+    } catch (e) {
+      if (innehall === undefined) {
+        console.error(`Anropet till OpenRouter misslyckades: ${e.name}`);
+        return svara(res, 502, { fel: 'Kunde inte nå AI-tjänsten.' });
+      }
+      // Logga bara felet och svarets längd, inte själva texten.
+      console.error(`Kunde inte tolka AI-svaret (försök ${forsok}, ${innehall.length} tecken): ${e.message}`);
+    }
   }
+  return svara(res, 502, { fel: 'AI-tjänsten gav ett svar som inte gick att tolka.' });
+}
+
+// Vissa modeller ger innehållet som en lista med delar i stället för en sträng.
+function textUrSvar(innehall) {
+  if (typeof innehall === 'string') return innehall;
+  if (Array.isArray(innehall)) return innehall.map((d) => (typeof d === 'string' ? d : d?.text ?? '')).join('');
+  return '';
 }
