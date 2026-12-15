@@ -23,16 +23,24 @@ Skriptet kontrollerar att alla kort har typ, rubrik, tips, fråga och handlednin
 | Variabel | Vad den är |
 | --- | --- |
 | `OPENROUTER_API_KEY` | API-nyckel från openrouter.ai. Skapa en nyckel bara för demon och sätt en kreditgräns på den, till exempel 5 USD. |
-| `OPENROUTER_MODEL` | Modellens id från openrouter.ai/models, i formen `leverantör/modell`. Välj en snabb och billig modell som skriver bra svenska. |
+| `OPENROUTER_MODEL` | Modellens id från openrouter.ai/models, i formen `leverantör/modell`. Demon använder `anthropic/claude-haiku-5.5`. |
 
 Nyckeln används bara i serverfunktionen. Den skickas aldrig till webbläsaren och loggas inte.
 
 I webbläsaren finns också en spärr på 20 AI-skapade kort per dag. Den är bara en spärr i gränssnittet och går att kringgå, så det riktiga skyddet är kreditgränsen på nyckeln.
 
+### Vald modell
+
+Demon använder **`anthropic/claude-haiku-5.5`**. Den är snabb (2–3 sekunder per kort), skriver bra svenska och kostar ungefär 0,1 öre per kort. Den stöder också *structured outputs*, så funktionen kan kräva ett svar med exakt de fem fälten.
+
+I testerna blev vanliga texter kort varje gång. Texter där en namngiven person nämns misslyckas ibland, och då öppnas formuläret "Skriv kortet själv". Personuppgifter tas bort ur kortet när det lyckas.
+
+Byt modell genom att ändra `OPENROUTER_MODEL` i Vercel och driftsätta på nytt. Välj en modell som stöder `structured_outputs` (det står på modellens sida på openrouter.ai). Andra modeller fungerar också, men oftare med ett extra försök. Om OpenRouter säger nej står orsaken i Vercels logg (*Logs*).
+
 ## Prova lokalt
 
 ```bash
-OPENROUTER_API_KEY=din-nyckel OPENROUTER_MODEL=leverantör/modell node scripts/dev.mjs
+OPENROUTER_API_KEY=din-nyckel OPENROUTER_MODEL=anthropic/claude-haiku-5.5 node scripts/dev.mjs
 ```
 
 Öppna sedan http://localhost:3000. Utan variablerna fungerar allt utom AI-anropet, och då öppnas reservvägen "Skriv kortet själv".
