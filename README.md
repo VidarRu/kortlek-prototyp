@@ -54,6 +54,19 @@ OPENROUTER_API_KEY=din-nyckel OPENROUTER_MODEL=anthropic/claude-haiku-5.5 node s
 
 Om du ändrar miljövariablerna efteråt måste du driftsätta på nytt (*Deployments → Redeploy*) för att ändringen ska gälla.
 
+## Demovideo
+
+`demovideo/kortlek-demo.mp4` är en skärminspelning på 3 minuter med inbrända undertexter. Samma undertexter finns som `.srt` och `.vtt`, och `demovideo/tillganglighetstext.md` har en alt-text och en beskrivning av videon.
+
+Gör om videon när sidan har ändrats (kräver Playwright med Chromium, ffmpeg och en skärm; på Linux utan skärm används `xvfb-run`):
+
+```bash
+xvfb-run -a -s "-screen 0 1920x1080x24" node scripts/demovideo/spela-in.cjs
+node scripts/demovideo/bygg.cjs
+```
+
+Inspelningen gör ett riktigt AI-anrop mot den driftsatta sidan, och korten blandas olika varje gång. Uppdatera därför beskrivningen i `tillganglighetstext.md` efteråt.
+
 ## Filer
 
 ```
@@ -63,4 +76,6 @@ kortlek.md                      källan till korten
 api/skapa-kort.js               serverfunktionen som anropar OpenRouter
 scripts/md-till-json.mjs        gör om kortlek.md till JSON
 scripts/dev.mjs                 lokal server för test
+scripts/demovideo/              spelar in och bygger demovideon
+demovideo/                      demovideon med undertexter och tillgänglighetstext
 ```
