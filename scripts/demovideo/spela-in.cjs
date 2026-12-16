@@ -92,6 +92,15 @@ async function text(t, extraMs = 0) {
     try { await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }); } catch {}
   });
 
+  // Logga in innan inspelningen börjar, så att inloggningen inte syns i videon.
+  if (!process.env.DEMO_ANVANDARE || !process.env.DEMO_LOSENORD) {
+    throw new Error('Sätt DEMO_ANVANDARE och DEMO_LOSENORD så att inspelningen kan logga in.');
+  }
+  await sida.goto(URL);
+  await sida.fill('#anvandare', process.env.DEMO_ANVANDARE);
+  await sida.fill('#losenord', process.env.DEMO_LOSENORD);
+  await Promise.all([sida.waitForURL((u) => !u.pathname.startsWith('/logga-in')), sida.click('button[type=submit]')]);
+
   await sida.goto('about:blank');
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1920, maxHeight: 900, everyNthFrame: 1 });
   t0 = Date.now();

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Logga in – Kortlek: AI på jobbet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Crect x='1' y='1' width='18' height='26' rx='3' fill='%23FBF8F1' stroke='%232E6A48' stroke-width='2'/%3E%3Crect x='1' y='1' width='18' height='7' rx='2' fill='%232E6A48'/%3E%3C/svg%3E">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1.5rem; padding: 1.5rem;
+      background: #12100E; color: #F4EFE8;
+      font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    main {
+      width: 100%; max-width: 26rem; padding: 2rem;
+      background: #1D1A17; border: 2px solid #F28C38; border-radius: 18px;
+    }
+    .forkort { margin: 0 0 .25rem; color: #B9B0A4; font-size: 1rem; }
+    h1 { margin: 0 0 1.5rem; font: 600 1.875rem/1.2 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+    label { display: block; font-weight: 600; margin-bottom: .35rem; }
+    input {
+      display: block; width: 100%; margin-bottom: 1.25rem; padding: .7rem .85rem;
+      font: inherit; color: #F4EFE8; background: #12100E;
+      border: 2px solid #6B6158; border-radius: 10px;
+    }
+    input:focus-visible { outline: 3px solid #FFA65E; outline-offset: 2px; border-color: #F28C38; }
+    button {
+      width: 100%; padding: .8rem 1rem; font: inherit; font-weight: 700;
+      color: #171412; background: #F28C38; border: 0; border-radius: 999px; cursor: pointer;
+    }
+    button:hover { background: #FFA65E; }
+    button:focus-visible { outline: 3px solid #FFA65E; outline-offset: 3px; }
+    .meddelande { margin: 0 0 1.25rem; padding: .75rem 1rem; border-radius: 10px; background: #2A2622; }
+    .meddelande.fel { border-left: 4px solid #FF7A70; }
+    .meddelande.info { border-left: 4px solid #F28C38; }
+    .dov { margin: 1.25rem 0 0; color: #B9B0A4; font-size: 1rem; }
+    footer { max-width: 26rem; text-align: center; color: #B9B0A4; font-size: .95rem; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="forkort">Demo</p>
+    <h1>Kortlek: AI på jobbet</h1>
+    <p class="meddelande fel" id="fel" role="alert" hidden>Fel användarnamn eller lösenord. Försök igen.</p>
+    <p class="meddelande info" id="utloggad" hidden>Du är utloggad.</p>
+    <form method="post" action="/api/logga-in">
+      <label for="anvandare">Användarnamn</label>
+      <input id="anvandare" name="anvandare" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="losenord">Lösenord</label>
+      <input id="losenord" name="losenord" type="password" autocomplete="current-password" required>
+      <input type="hidden" name="nasta" id="nasta" value="/">
+      <button type="submit">Logga in</button>
+    </form>
+    <p class="dov">Demon är öppen till och med den 31 januari 2027.</p>
+  </main>
+  <footer>
+    <p>Demo framtagen av AI-Folkbildaren och DigiGuiden inför offert till Studieförbundet Bilda.</p>
+  </footer>
+  <script>
+    const param = new URLSearchParams(location.search);
+    if (param.has('fel')) document.getElementById('fel').hidden = false;
+    if (param.has('utloggad')) document.getElementById('utloggad').hidden = false;
+    if (param.get('nasta')) document.getElementById('nasta').value = param.get('nasta');
+    document.getElementById('anvandare').focus();
+  </script>
+</body>
+</html>
