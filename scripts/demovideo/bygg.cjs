@@ -1,4 +1,5 @@
-// Steg 2 av 2 (efter spela-in.cjs). Kräver ffmpeg med libass och typsnitten Inter och DejaVu Serif.
+// Steg 2 av 2 (efter spela-in.cjs). Kräver ffmpeg med libass och typsnitten Barlow Condensed, IBM Plex Sans
+// och Lora installerade (Google Fonts). Färger och typsnitt följer F/F – Form & Funktion.
 // Bygger demovideon: bildrutor -> video, textfält under sidan, inbrända undertexter, för- och eftertext.
 // Skriver också undertexterna som .srt och .vtt.
 const fs = require('fs');
@@ -69,25 +70,25 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Text,Inter SemiBold,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,110,110,0,1
-Style: Titel,DejaVu Serif,76,&H00E8EFF4,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,200,200,0,1
-Style: Under,Inter Medium,46,&H005EA6FF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,200,200,0,1
+Style: Text,IBM Plex Sans SemiBold,52,&H00222520,&H00222520,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,110,110,0,1
+Style: Titel,Barlow Condensed,104,&H00222520,&H00222520,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,200,200,0,1
+Style: Under,Lora,50,&H00222520,&H00222520,&H00000000,&H00000000,0,-1,0,0,100,100,0,0,1,0,0,5,200,200,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,${assTid(0)},${assTid(FORTEXT)},Titel,,0,0,0,,{\\pos(960,450)\\fad(400,300)}Kortlek: AI på jobbet
 Dialogue: 0,${assTid(0)},${assTid(FORTEXT)},Under,,0,0,0,,{\\pos(960,580)\\fad(400,300)}Så fungerar demon
 ${rader.map((r) => `Dialogue: 0,${assTid(r.fran)},${assTid(r.till)},Text,,0,0,0,,{\\pos(960,990)}${r.t}`).join('\n')}
-Dialogue: 0,${assTid(eftertext.fran)},${assTid(total)},Titel,,0,0,0,,{\\pos(960,450)\\fad(400,0)\\fs64}Demo framtagen av AI-Folkbildaren och DigiGuiden
+Dialogue: 0,${assTid(eftertext.fran)},${assTid(total)},Titel,,0,0,0,,{\\pos(960,450)\\fad(400,0)\\fs84}Demo framtagen av AI-Folkbildaren och DigiGuiden
 Dialogue: 0,${assTid(eftertext.fran)},${assTid(total)},Under,,0,0,0,,{\\pos(960,570)\\fad(400,0)}Inför offert till Studieförbundet Bilda
 `;
 fs.writeFileSync(path.join(D, 'text.ass'), ass);
 
-// 3. ffmpeg: förtext (mörk ruta), inspelningen med textfält, eftertext; sedan undertexterna.
-const BG = '0x12100E';
+// 3. ffmpeg: förtext (papper), inspelningen med textfält, eftertext; sedan undertexterna.
+const BG = '0xF6F4EF';
 const filter = [
   `color=c=${BG}:s=1920x1080:r=30:d=${FORTEXT}[for]`,
-  `[0:v]fps=30,scale=1920:900:flags=lanczos,pad=1920:1080:0:0:color=${BG},drawbox=x=0:y=900:w=1920:h=3:color=0xF28C38:t=fill,setsar=1[mitt]`,
+  `[0:v]fps=30,scale=1920:900:flags=lanczos,pad=1920:1080:0:0:color=${BG},drawbox=x=0:y=900:w=1920:h=3:color=0xD94C30:t=fill,setsar=1[mitt]`,
   `color=c=${BG}:s=1920x1080:r=30:d=${EFTERTEXT}[efter]`,
   `[for][mitt][efter]concat=n=3:v=1:a=0,format=yuv420p,ass=${path.join(D, 'text.ass')}[ut]`,
 ].join(';');

@@ -165,9 +165,9 @@ main:focus { outline: none; }
   font-size: .9rem;
 }
 .sidfot p { margin: 0; }
-.sidfot .sidfot-lankar { margin-top: .5rem; }
-.sidfot a { color: var(--ljus-dov); }
-.sidfot a:hover { color: var(--orange-ljus); }
+.sidfot .sidfot-lankar { margin-top: var(--m2); }
+.sidfot a { color: var(--dampad); }
+.sidfot a:hover { color: var(--morkrod); }
 
 /* ---------- Knappar ---------- */
 

@@ -2,7 +2,8 @@
 // Kräver Playwright med Chromium och en skärm (Fullscreen API saknas i headless-läge). På Linux utan skärm:
 //   xvfb-run -a -s "-screen 0 1920x1080x24" node scripts/demovideo/spela-in.cjs
 // Sedan: node scripts/demovideo/bygg.cjs
-// Inspelningen gör ett riktigt AI-anrop mot den driftsatta sidan.
+// Inspelningen gör ett riktigt AI-anrop mot den driftsatta sidan. Ange en annan adress med DEMO_URL,
+// till exempel en delningslänk till en förhandsversion i Vercel.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -39,8 +40,8 @@ async function text(t, extraMs = 0) {
   await sida.addInitScript(() => {
     const css = `html{scrollbar-width:none}
       #demo-pekare{position:fixed;left:0;top:0;width:34px;height:34px;z-index:2147483647;pointer-events:none;
-        transform:translate(-100px,-100px);transition:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
-      .demo-ring{position:fixed;width:56px;height:56px;margin:-28px 0 0 -28px;border:4px solid #FFA65E;border-radius:50%;
+        transform:translate(-100px,-100px);transition:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+      .demo-ring{position:fixed;width:56px;height:56px;margin:-28px 0 0 -28px;border:4px solid #D94C30;border-radius:50%;
         z-index:2147483646;pointer-events:none;animation:demoring .6s ease-out forwards}
       @keyframes demoring{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}`;
     addEventListener('DOMContentLoaded', () => {
@@ -118,7 +119,7 @@ async function text(t, extraMs = 0) {
   await flytta('#visa-intro', { klicka: false, paus: 1500 });
   await text('Börja med att välja vilka paket ni vill samtala om.');
   await rulla(250, 1800);
-  await text('Baskortleken är grön, rollpaketen är blå och temapaketen är orange.', 1000);
+  await text('Paketen är ordnade i baskortleken, rollpaket och temapaket.', 1000);
   await flytta('label.bricka:has(input[value="kommunikatorer"])');
   await text('Klicka på en bricka för att välja den. Här väljer vi Kommunikatörer.');
   await flytta('#starta-samtal', { klicka: false, paus: 300 });
@@ -171,7 +172,7 @@ async function text(t, extraMs = 0) {
   await flytta('.nav-knapp[data-vy="start"]', { paus: 400 });
   await vanta(700);
   await flytta('label.bricka:has(input[value="egna"])', { klicka: false, paus: 300 });
-  await text('Egna kort blir ett eget paket, i lila, som kan blandas med de andra.', 2000);
+  await text('Egna kort blir ett eget paket som kan blandas med de andra.', 2000);
   texter.push({ t: nu(), text: '' });
   await vanta(1500);
 
