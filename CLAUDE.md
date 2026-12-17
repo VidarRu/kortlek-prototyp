@@ -10,7 +10,7 @@ Det här är en snabb prototyp som ska följa med offerten till Studieförbundet
 
 Demon ska kunna byggas på ungefär en timme. Enkelhet går före allt annat. Den som tittar på demon är Bildas projektledare och Rasmus Eriksson (DigiGuiden), som vi gör offerten tillsammans med.
 
-**Ingår inte:** inloggning, databas, delning mellan användare, foto- eller bilduppladdning, ramverk som React eller Next.js, och byggsteg.
+**Ingår inte:** användarkonton, databas, delning mellan användare, foto- eller bilduppladdning, ramverk som React eller Next.js, och byggsteg.
 
 ## Teknik
 
@@ -29,6 +29,10 @@ app.js
 data/kortlek.json
 kortlek.md            ← källan till korten; redigeras av människor
 api/skapa-kort.js
+api/logga-in.js, api/logga-ut.js, api/statistik.js
+middleware.js        ← spärrar hela sidan (inloggning och sista dag)
+lib/inloggning.js, lib/raknare.js
+logga-in.html
 package.json
 README.md
 CLAUDE.md
@@ -136,6 +140,14 @@ Regler:
 
 README.md ska vara kort och skriven på svenska. Den ska förklara vad demon är, hur man skapar `data/kortlek.json` på nytt och vilka två miljövariabler som behövs: `OPENROUTER_API_KEY` och `OPENROUTER_MODEL`. Den ska också beskriva hur man driftsätter enligt avsnittet nedan.
 
+## Inloggning och statistik (tillagt i december 2026)
+
+- Hela demon ligger bakom ett gemensamt användarnamn och lösenord, som läses från miljövariablerna `DEMO_ANVANDARE` och `DEMO_LOSENORD`. Utan dem är sidan stängd.
+- `middleware.js` körs av Vercel före varje anrop. Efter den 31 januari 2027 (`UTGANG` i `lib/inloggning.js`) visar den bara "Demon har avslutats", och `/api` svarar med 403.
+- Inloggningen sätter en HttpOnly-kaka (en HMAC av användarnamn och lösenord) som gäller till sista dagen.
+- Varje lyckad inloggning räknas per dag i Upstash Redis (`HINCRBY kortlek:inloggningar <datum> 1`). Bara datum och antal sparas, inga personuppgifter. Om Upstash saknas fungerar inloggningen ändå. Siffrorna visas på `/api/statistik`.
+- Inga beroenden: `next()` i middleware ersätts av ett svar med huvudet `x-middleware-next: 1`.
+
 ## Utseende
 
 - Följ den grafiska profilen F/F – Form & Funktion i `docs/FF_Form_och_Funktion.md` (ändrat på Vidars önskemål, ersätter det mörka temat).
@@ -154,11 +166,12 @@ README.md ska vara kort och skriven på svenska. Den ska förklara vad demon är
 - [ ] Man kan välja paket, starta ett samtal, vända korten, bläddra med pilarna och gå till helskärm.
 - [ ] Att skapa ett kort med AI fungerar efter driftsättningen, och reservvägen "Skriv kortet själv" fungerar utan AI.
 - [ ] Egna kort finns kvar när sidan laddas om och går att ändra och ta bort.
+- [ ] Sidan kräver inloggning, inloggningar räknas på `/api/statistik`, och allt stängs efter den 31 januari 2027.
 - [ ] Det finns inga fel i konsolen, och sidan fungerar i mobilformat.
 
 ## Driftsättning (för Vidar, steg för steg)
 
 1. **GitHub:** Claude Code kör `git init`, gör en första commit och skapar ett privat repo med `gh repo create bilda-kortlek-demo --private --source=. --push`. Fråga Vidar innan du pushar.
 2. **OpenRouter:** Vidar skapar en ny API-nyckel för den här demon och sätter en kreditgräns. Han väljer också en snabb och billig modell på openrouter.ai/models.
-3. **Vercel:** Vidar väljer *Add New → Project*, importerar repot och lägger in `OPENROUTER_API_KEY` och `OPENROUTER_MODEL` under *Environment Variables*. Sedan klickar han på *Deploy*.
+3. **Vercel:** Vidar väljer *Add New → Project*, importerar repot och lägger in `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `DEMO_ANVANDARE` och `DEMO_LOSENORD` under *Environment Variables*, och kopplar på Upstash Redis under *Storage*. Sedan klickar han på *Deploy*.
 4. **Test:** Vidar öppnar adressen som slutar på `.vercel.app` och skapar ett kort med AI. Varje ny push till `main` driftsätts sedan automatiskt.
