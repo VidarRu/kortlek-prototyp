@@ -76,6 +76,12 @@ function typografi(text) {
   return String(text).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/(\d) %/g, '$1\u00a0%');
 }
 
+// Bara för visningen: ett mjukt bindestreck i långa sammansättningar, så att de bryts på rätt ställe
+// i de smala paketbrickorna ("Verksamhets-utvecklare" i stället för "Verksamhetsut-vecklare").
+function avstava(namn) {
+  return String(namn).replace(/(verksamhets)(?=\p{L})/giu, '$1\u00ad');
+}
+
 function blanda(lista) {
   const a = [...lista];
   for (let i = a.length - 1; i > 0; i--) {
@@ -206,7 +212,7 @@ function ritaPaketval() {
         ruta,
         el('span', { class: 'bricka-lek' },
           el('span', { class: 'bricka-bock', 'aria-hidden': 'true' }),
-          el('span', { class: 'bricka-namn', text: p.namn }),
+          el('span', { class: 'bricka-namn', text: avstava(p.namn) }),
           el('span', { class: 'bricka-antal', text: antalKort(kortIPaket(p.id).length) }),
         ),
       );
