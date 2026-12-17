@@ -39,7 +39,7 @@ I webbläsaren finns också en spärr på 20 AI-skapade kort per dag. Den är ba
 
 - `middleware.js` körs av Vercel före varje anrop och släpper bara in den som har loggat in. Den som har loggat in en gång förblir inloggad i den webbläsaren fram till sista dagen. Länken **Logga ut** finns i sidfoten.
 - Efter den **31 januari 2027** visar hela sidan bara "Demon har avslutats", och AI-funktionen stängs. Vill du förlänga demon ändrar du `UTGANG` och `SISTA_DAG` i `lib/inloggning.js`. Ändra också datumet i `logga-in.html`.
-- Varje lyckad inloggning räknas. Siffrorna, totalt och per dag, finns på **/api/statistik** (länken **Statistik** i sidfoten). Bara datum och antal sparas, inga namn eller IP-adresser.
+- Varje lyckad inloggning räknas. Siffrorna, totalt och per dag, finns på **/api/statistik** (länken **Statistik** i sidfoten). Bara datum och antal sparas, inga namn eller IP-adresser. Förhandsversioner räknas för sig, så testinloggningar syns inte i produktionens siffror.
 - Med ett gemensamt användarnamn räknas inloggningar, inte personer. Samma person räknas igen om den loggar in från en annan webbläsare.
 
 **Koppla på räknaren:** I Vercel, öppna projektet och välj *Storage → Create Database → Upstash (Redis)*. Välj gratisplanen och koppla databasen till projektet. Då sätts `KV_REST_API_URL` och `KV_REST_API_TOKEN` automatiskt. Driftsätt sedan på nytt. Utan räknaren fungerar inloggningen ändå, men statistiksidan säger att räknaren inte är inkopplad.
