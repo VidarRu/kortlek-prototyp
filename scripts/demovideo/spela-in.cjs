@@ -35,10 +35,17 @@ async function text(t, extraMs = 0) {
   const fel = [];
   sida.on('console', (m) => m.type() === 'error' && fel.push(m.text()));
   sida.on('pageerror', (e) => fel.push(e.message));
+  // Skriv ut svaret från AI-anropet, så att ett fel går att felsöka.
+  sida.on('response', async (svar) => {
+    if (!svar.url().includes('/api/skapa-kort')) return;
+    let text = '';
+    try { text = (await svar.text()).slice(0, 300); } catch {}
+    console.log('Svar från /api/skapa-kort:', svar.status(), text);
+  });
 
   // Synlig muspekare och en ring vid klick. Flyttas in i helskärmselementet när det behövs.
   await sida.addInitScript(() => {
-    const css = `html{scrollbar-width:none}
+    const css = `html{scrollbar-width:none} vercel-live-feedback{display:none!important}
       #demo-pekare{position:fixed;left:0;top:0;width:34px;height:34px;z-index:2147483647;pointer-events:none;
         transform:translate(-100px,-100px);transition:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
       .demo-ring{position:fixed;width:56px;height:56px;margin:-28px 0 0 -28px;border:4px solid #D94C30;border-radius:50%;
