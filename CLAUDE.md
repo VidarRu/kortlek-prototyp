@@ -36,6 +36,7 @@ logga-in.html
 package.json
 README.md
 CLAUDE.md
+docs/FF_Form_och_Funktion.md   ← grafisk profil
 ```
 
 ## Steg 1: Gör om kortlek.md till JSON
@@ -71,11 +72,7 @@ Läs `kortlek.md` och skriv `data/kortlek.json` med den här strukturen:
 
 ### Startvy: välj paket
 - Paketen visas som valbara brickor, grupperade under rubrikerna **Baskortlek**, **Rollpaket**, **Temapaket** och **Mina kort**. Mina kort visas bara om det finns egna kort.
-- Varje grupp har en egen färg som också syns på korten:
-  - Bas: varm grön
-  - Roll: blå
-  - Tema: orange
-  - Egna kort: lila
+- Grupperna skiljs åt med ord och form, inte med färg (se Utseende): rubriken över varje grupp och paketets namn i kortets band.
 - Under brickorna finns knapparna **Starta samtal** (blandar de valda paketen) och **Bläddra**.
 
 ### Samtalsläge: ett kort i taget
@@ -153,7 +150,12 @@ README.md ska vara kort och skriven på svenska. Den ska förklara vad demon är
 
 ## Utseende
 
-- Mörkt tema (ändrat på Vidars önskemål): nästan svart bakgrund, orange accenter och kanter, och vita kort med svart text för hög kontrast. Gruppfärgerna syns i kortens färgband. Serifftypsnitt på kortens rubriker och ett tydligt sans-serif i brödtexten.
+- Följ den grafiska profilen F/F – Form & Funktion i `docs/FF_Form_och_Funktion.md` (ändrat på Vidars önskemål, ersätter det mörka temat).
+  - Ljus läsyta i papper (#F6F4EF), vita kort och text i grafit (#202522). Signalröd (#D94C30) bara där blicken ska stanna: diskussionsfrågan, valda paket, aktiv meny, fokus. Mörkröd (#B93424) för länkar och små accenttexter. Dämpad grå (#5E625D) för sekundär text och linje (#C8C8C0) för tunna avdelare.
+  - Typsnitt: Barlow Condensed i rubriker och nyckeltal, IBM Plex Sans i praktisk text, Lora Italic i ingresser och Lora i handledningen på kortets baksida. Typsnitten hämtas från Google Fonts; ersättare är Arial Narrow, Aptos och Georgia.
+  - Sex spalter och mellanrum på 4, 8, 12, 16, 24, 32, 48 eller 64 px. Inga gradienter, skuggor eller ramar runt varje avsnitt.
+  - Kortets band är grafit för alla paket. Färg används aldrig ensam för att bära information.
+  - Punktmönstret med en öppning och en röd punkt används bara i introduktionen. F/F-märket används inte.
 - En kort introduktion där texten rullar upp visas första gången man öppnar sidan. Den går att öppna igen via "Så funkar det".
 - Stor text som är lätt att läsa, god kontrast (WCAG AA), synlig markering vid tangentbordsnavigering och respekt för `prefers-reduced-motion`.
 - Det ska fungera på mobil (en kolumn) och på stor skärm.
