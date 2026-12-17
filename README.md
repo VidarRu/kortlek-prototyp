@@ -73,7 +73,7 @@ Om du ändrar miljövariablerna efteråt måste du driftsätta på nytt (*Deploy
 
 `demovideo/kortlek-demo.mp4` är en skärminspelning på 3 minuter med inbrända undertexter. Samma undertexter finns som `.srt` och `.vtt`, och `demovideo/tillganglighetstext.md` har en alt-text och en beskrivning av videon.
 
-Gör om videon när sidan har ändrats (kräver Playwright med Chromium, ffmpeg och en skärm; på Linux utan skärm används `xvfb-run`):
+Gör om videon när sidan har ändrats. Det kräver Playwright med Chromium, ffmpeg och en skärm (på Linux utan skärm används `xvfb-run`). Undertexterna kräver dessutom typsnitten Barlow Condensed, IBM Plex Sans och Lora från Google Fonts. Ange `DEMO_URL` för att spela in en förhandsversion i stället för produktionen.
 
 ```bash
 DEMO_ANVANDARE=... DEMO_LOSENORD=... xvfb-run -a -s "-screen 0 1920x1080x24" node scripts/demovideo/spela-in.cjs
