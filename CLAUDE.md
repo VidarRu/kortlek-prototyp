@@ -148,7 +148,7 @@ README.md ska vara kort och skriven på svenska. Den ska förklara vad demon är
 - Hela demon ligger bakom ett gemensamt användarnamn och lösenord, som läses från miljövariablerna `DEMO_ANVANDARE` och `DEMO_LOSENORD`. Utan dem är sidan stängd.
 - `middleware.js` körs av Vercel före varje anrop. Efter den 31 januari 2027 (`UTGANG` i `lib/inloggning.js`) visar den bara "Demon har avslutats", och `/api` svarar med 403.
 - Inloggningen sätter en HttpOnly-kaka (en HMAC av användarnamn och lösenord) som gäller till sista dagen.
-- Varje lyckad inloggning räknas per dag i Upstash Redis (`HINCRBY kortlek:inloggningar <datum> 1`). Bara datum och antal sparas, inga personuppgifter. Om Upstash saknas fungerar inloggningen ändå. Siffrorna visas på `/api/statistik`.
+- Varje lyckad inloggning räknas per dag i Upstash Redis (`HINCRBY kortlek:inloggningar <datum> 1`). Bara datum och antal sparas, inga personuppgifter. Om Upstash saknas fungerar inloggningen ändå. Siffrorna visas på `/api/statistik`. Utanför produktion (`VERCEL_ENV` är inte `production`) används nyckeln `kortlek:inloggningar:test`.
 - Inga beroenden: `next()` i middleware ersätts av ett svar med huvudet `x-middleware-next: 1`.
 
 ## Utseende
